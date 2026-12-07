@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const equipos = [
+    // --- MIRRORLESS ---
     {
       id: "sony-01",
       tipo: "mirrorless",
@@ -62,13 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
       slots: ["O", "O", "O", "O", "O", "O", "O", "O", "L", "L", "L", "C", "C"],
     },
     {
-      id: "canon-01",
-      tipo: "dslr",
-      modelo: "Canon EOS 90D",
-      etiqueta: "Canon EOS 90D - Cabina A (50mm)",
-      slots: ["O", "O", "O", "O", "O", "O", "L", "O", "O", "L", "L", "C", "C"],
-    },
-    {
       id: "nikon-01",
       tipo: "mirrorless",
       modelo: "Nikon Z50",
@@ -76,14 +70,52 @@ document.addEventListener("DOMContentLoaded", () => {
       slots: ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "C", "C"],
     },
     {
+      id: "fuji-01",
+      tipo: "mirrorless",
+      modelo: "Fujifilm X-T4",
+      etiqueta: "Fujifilm X-T4 - Cabina A (Estabilizador)",
+      slots: ["L", "L", "O", "O", "L", "L", "O", "O", "L", "L", "L", "C", "C"],
+    },
+
+    // --- DSLR ---
+    {
+      id: "canon-01",
+      tipo: "dslr",
+      modelo: "Canon EOS 90D",
+      etiqueta: "Canon EOS 90D - Cabina A (50mm)",
+      slots: ["O", "O", "O", "O", "O", "O", "L", "O", "O", "L", "L", "C", "C"],
+    },
+    {
+      id: "canon-02",
+      tipo: "dslr",
+      modelo: "Canon EOS 90D",
+      etiqueta: "Canon EOS 90D #2 - Cabina A (18-135mm)",
+      slots: ["L", "L", "L", "O", "O", "L", "L", "L", "O", "O", "L", "C", "C"],
+    },
+    {
+      id: "nikon-dslr-01",
+      tipo: "dslr",
+      modelo: "Nikon D7500",
+      etiqueta: "Nikon D7500 - Cabina C (Teleobjetivo)",
+      slots: ["O", "O", "L", "L", "L", "O", "O", "L", "L", "L", "L", "C", "C"],
+    },
+
+    // --- CINE ---
+    {
       id: "bmpcc-01",
       tipo: "cine",
       modelo: "Blackmagic Pocket 4K",
       etiqueta: "Blackmagic Pocket 4K - Cabina B (Cine)",
       slots: ["O", "O", "O", "O", "O", "L", "O", "O", "L", "L", "L", "C", "C"],
     },
+    {
+      id: "sony-fx-01",
+      tipo: "cine",
+      modelo: "Sony FX30",
+      etiqueta: "Sony FX30 Cinema - Cabina B (Rig + Audio)",
+      slots: ["L", "L", "O", "O", "O", "L", "L", "L", "L", "O", "O", "C", "C"],
+    },
   ];
-
   // Sincronizar en la matriz los bloques que el usuario ya reservó previamente
   function sincronizarOcupacionLocal() {
     const reservas = obtenerReservasGuardadas();
