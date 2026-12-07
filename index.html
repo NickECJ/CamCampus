@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio | CamCampus</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera-contenido">
+        <a href="index.html" class="logo"><h1>CamCampus</h1></a>
+        <nav class="menu-principal" aria-label="Navegación principal">
+          <ul>
+            <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="buscar.html">Buscar</a></li>
+            <li><a href="reservas.html">Mis reservas</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="hero">
+        <h2>Préstamo de equipo audiovisual universitario</h2>
+        <p>
+          Gestiona tus reservas de cámaras, lentes y accesorios del laboratorio
+          de medios desde cualquier dispositivo.
+        </p>
+        <div class="alerta-estado" role="status">
+          <p>
+            <strong>Estado de cuenta:</strong> Habilitado •
+            <span id="contador-cupo">1 reserva activa</span> de 2 permitidas.
+          </p>
+        </div>
+        <div class="acciones-hero">
+          <a href="buscar.html" class="btn btn-primario">Explorar catálogo</a>
+          <a href="reservas.html" class="btn btn-secundario"
+            >Ver mis reservas</a
+          >
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Accesos rápidos</h2>
+        <div class="rejilla-equipos">
+          <article class="tarjeta-equipo">
+            <h3>Disponibilidad en vivo</h3>
+            <p>
+              Consulta qué cámaras están libres hoy en Cabina A y Cabina B antes
+              de acercarte al laboratorio.
+            </p>
+            <a href="buscar.html" class="btn btn-primario btn-bloque"
+              >Ir a Buscar</a
+            >
+          </article>
+          <article class="tarjeta-equipo">
+            <h3>Cancelación sin penalidad</h3>
+            <p>
+              Si cambiaron tus planes de rodaje, libera tu equipo hasta 1 hora
+              antes del retiro programado.
+            </p>
+            <a href="reservas.html" class="btn btn-secundario btn-bloque"
+              >Gestionar reservas</a
+            >
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <div class="contenedor">
+        <p>CamCampus — Laboratorio de Medios Audiovisuales (2026)</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

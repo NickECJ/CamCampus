@@ -1,0 +1,476 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contenedor {
+  width: 92%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* Cabecera y Navegación */
+.cabecera {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding-block: 1rem;
+}
+
+.cabecera-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.menu-principal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-principal a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.menu-principal a:hover,
+.menu-principal a[aria-current="page"] {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Secciones y Componentes */
+.hero,
+.seccion {
+  padding-block: 2rem;
+}
+
+.alerta-estado,
+.nota-ayuda {
+  background-color: #e0f2fe;
+  border-left: 4px solid #0284c7;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-block: 1.25rem;
+}
+
+.acciones-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Barra de Búsqueda */
+.barra-busqueda {
+  display: grid;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+  padding: 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Rejilla Responsive */
+.rejilla-equipos {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.tarjeta-equipo,
+.item-reserva,
+.tarjeta-perfil {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.tarjeta-imagen {
+  margin: -1.25rem -1.25rem 1rem -1.25rem;
+}
+
+.tarjeta-imagen img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Insignias de Estado (Heurística #1) */
+.insignia {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.insignia.disponible,
+.insignia.activa {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.insignia.ocupado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-bloque {
+  width: 100%;
+}
+
+.btn-primario {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: #0369a1;
+}
+
+.btn-secundario {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-peligro {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-peligro:hover {
+  background-color: #fecaca;
+}
+
+.btn-deshabilitado {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* Reservas y Perfil */
+.item-reserva {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.perfil-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.metrica dt {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.metrica dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pie-pagina {
+  margin-top: 3rem;
+  padding-block: 1.5rem;
+  background-color: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Media Queries para pantallas amplias */
+@media (min-width: 768px) {
+  .cabecera-contenido {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .barra-busqueda {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .item-reserva {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Estilos para los bloques horarios disponibles (CA-001) */
+.rejilla-horarios {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.bloque-horario {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bloque-horario h3 {
+  margin: 0.25rem 0;
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.bloque-horario p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Ajuste de 3 columnas para los 3 filtros en pantallas amplias */
+@media (min-width: 768px) {
+  .barra-busqueda {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Controles de fecha tipo LibCal */
+.controles-fecha {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.controles-fecha input[type="date"] {
+  flex: 1;
+}
+
+.barra-estado-matriz {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.fecha-grande {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #0f172a;
+}
+
+.leyenda-colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.leyenda-colores span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.muestra {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid #cbd5e1;
+}
+
+.muestra.verde {
+  background-color: #15803d;
+}
+.muestra.rojo {
+  background-color: #b91c1c;
+}
+.muestra.gris {
+  background-color: #ffffff;
+}
+
+.instruccion-matriz {
+  color: #334155;
+  margin-block: 0.75rem 1rem;
+}
+
+/* Matriz horaria responsive (Ficha 14: overflow-x: auto) */
+.tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.matriz-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.matriz-horarios th,
+.matriz-horarios td {
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.matriz-horarios th {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* Columna izquierda fija al hacer scroll en móvil */
+.matriz-horarios .col-fija {
+  position: sticky;
+  left: 0;
+  background-color: #ffffff;
+  text-align: left;
+  min-width: 220px;
+  z-index: 2;
+  border-right: 2px solid #cbd5e1;
+  color: #0369a1;
+  font-weight: 500;
+}
+
+.matriz-horarios thead .col-fija {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Bloques de disponibilidad */
+.celda-bloque {
+  padding: 0 !important;
+  height: 42px;
+  min-width: 48px;
+}
+
+.btn-celda {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  cursor: pointer;
+}
+
+.btn-celda.libre {
+  background-color: #15803d;
+}
+
+.btn-celda.libre:hover,
+.btn-celda.seleccionada {
+  background-color: #166534;
+  outline: 3px solid #0f172a;
+  outline-offset: -3px;
+}
+
+.btn-celda.ocupado {
+  background-color: #b91c1c;
+  cursor: not-allowed;
+}
+
+.btn-celda.cerrado {
+  background-color: #ffffff;
+  cursor: default;
+}
+
+/* Panel inferior de confirmación */
+.panel-confirmacion {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 2px solid #0284c7;
+  border-radius: 8px;
+}
+
+.fila-confirmacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}

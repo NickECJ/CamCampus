@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Reservas | CamCampus</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera-contenido">
+        <a href="index.html" class="logo"><h1>CamCampus</h1></a>
+        <nav class="menu-principal" aria-label="Navegación principal">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="buscar.html">Buscar</a></li>
+            <li>
+              <a href="reservas.html" aria-current="page">Mis reservas</a>
+            </li>
+            <li><a href="perfil.html">Perfil</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="seccion">
+        <header class="seccion-cabecera">
+          <h2>Mis reservas activas</h2>
+          <p>
+            Consulta tus horarios de retiro y devolución o cancela una
+            solicitud.
+          </p>
+        </header>
+
+        <div id="lista-reservas" class="lista-reservas">
+          <article class="item-reserva" id="reserva-849">
+            <div class="reserva-info">
+              <span class="insignia activa">Préstamo Activo</span>
+              <h3>Kit Nikon Z50 + Trípode Manfrotto</h3>
+              <p><strong>Código:</strong> #RES-2026-849</p>
+              <p>
+                <strong>Retiro:</strong> Hoy, 10:00 AM —
+                <strong>Devolución:</strong> Mañana, 18:00 PM
+              </p>
+            </div>
+            <div class="reserva-acciones">
+              <button
+                type="button"
+                class="btn btn-peligro btn-cancelar"
+                data-id="reserva-849"
+              >
+                Cancelar reserva
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="nota-ayuda">
+          <p>
+            <strong>Política de cancelación:</strong> Puedes liberar un equipo
+            sin penalización hasta 15 antes del horario de retiro.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <div class="contenedor">
+        <p>CamCampus — Laboratorio de Medios Audiovisuales (2026)</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

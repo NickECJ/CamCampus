@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disponibilidad en Tiempo Real | CamCampus</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera-contenido">
+        <a href="index.html" class="logo"><h1>CamCampus</h1></a>
+        <nav class="menu-principal" aria-label="Navegación principal">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="buscar.html" aria-current="page">Buscar</a></li>
+            <li><a href="reservas.html">Mis reservas</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="seccion" aria-labelledby="titulo-buscador">
+        <header class="seccion-cabecera">
+          <h2 id="titulo-buscador">
+            Disponibilidad de equipos @ Laboratorio de Medios
+          </h2>
+          <p id="resumen-disponibilidad">
+            Selecciona la fecha, el tipo de cámara y el modelo para filtrar la
+            matriz horaria.
+          </p>
+        </header>
+
+        <!-- Filtros principales (CA-001) -->
+        <form id="form-disponibilidad" class="barra-busqueda" role="search">
+          <div class="campo-grupo">
+            <label for="filtro-tipo">Tipo de cámara</label>
+            <select id="filtro-tipo" name="tipo">
+              <option value="todos">Todos los tipos</option>
+              <option value="mirrorless">Mirrorless</option>
+              <option value="dslr">DSLR (Réflex)</option>
+              <option value="cine">Cine Digital</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="filtro-modelo">Modelo</label>
+            <select id="filtro-modelo" name="modelo">
+              <option value="todos">Todos los modelos</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="filtro-fecha">Fecha de reserva</label>
+            <div class="controles-fecha">
+              <input type="date" id="filtro-fecha" name="fecha" />
+              <button
+                type="button"
+                id="btn-dia-anterior"
+                class="btn btn-secundario"
+                aria-label="Día anterior"
+              >
+                &lt;
+              </button>
+              <button
+                type="button"
+                id="btn-dia-siguiente"
+                class="btn btn-secundario"
+                aria-label="Día siguiente"
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Fecha activa y leyenda -->
+        <div class="barra-estado-matriz">
+          <h3 id="fecha-mostrada" class="fecha-grande">07/12/2026</h3>
+          <div class="leyenda-colores" aria-label="Leyenda de disponibilidad">
+            <span><i class="muestra verde"></i> Disponible</span>
+            <span
+              ><i class="muestra seleccionada-muestra"></i> Seleccionado</span
+            >
+            <span><i class="muestra rojo"></i> Ocupado</span>
+            <span><i class="muestra gris"></i> Cerrado</span>
+          </div>
+        </div>
+
+        <p class="instruccion-matriz">
+          Haz clic en los recuadros verdes para seleccionar tus bloques.
+          <strong>Límite máximo: 2 horas en total</strong> (1 reserva de 2 h o
+          hasta 2 reservas de 1 h en horarios distintos).
+        </p>
+
+        <!-- Matriz horaria responsive -->
+        <div class="tabla-scroll">
+          <table
+            class="matriz-horarios"
+            aria-label="Matriz de disponibilidad por hora"
+          >
+            <thead>
+              <tr>
+                <th scope="col" class="col-fija">Equipo / Cabina</th>
+                <th scope="col">08:00</th>
+                <th scope="col">09:00</th>
+                <th scope="col">10:00</th>
+                <th scope="col">11:00</th>
+                <th scope="col">12:00</th>
+                <th scope="col">13:00</th>
+                <th scope="col">14:00</th>
+                <th scope="col">15:00</th>
+                <th scope="col">16:00</th>
+                <th scope="col">17:00</th>
+                <th scope="col">18:00</th>
+                <th scope="col">19:00</th>
+                <th scope="col">20:00</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-matriz"></tbody>
+          </table>
+        </div>
+
+        <!-- Panel inferior simplificado (sin desplegable de hora) -->
+        <div id="panel-reserva-seleccionada" class="panel-confirmacion" hidden>
+          <h3>Resumen de selección</h3>
+          <p id="detalle-seleccion"></p>
+          <div class="fila-confirmacion">
+            <button
+              type="button"
+              id="btn-confirmar-matriz"
+              class="btn btn-primario"
+            >
+              Confirmar reserva
+            </button>
+            <button
+              type="button"
+              id="btn-cancelar-seleccion"
+              class="btn btn-secundario"
+            >
+              Limpiar selección
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-pagina">
+      <div class="contenedor">
+        <p>CamCampus — Laboratorio de Medios Audiovisuales (2026)</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
