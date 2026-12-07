@@ -474,3 +474,13 @@ img {
   gap: 1rem;
   margin-top: 0.75rem;
 }
+
+.aviso-horario {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-bottom: 1px solid #f59e0b;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  font-weight: 600;
+}
